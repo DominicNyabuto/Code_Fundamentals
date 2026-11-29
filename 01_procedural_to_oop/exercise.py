@@ -76,9 +76,9 @@ class Pizza:
     def get_description(self) -> str:
         """Return formatted description string.
         Format:
-        '{size} pizza with {crust} crust topped with: {comma separated toppings or 'Cheese Only'}'
+        '{size} pizza with {crust} crust topped with: {comma separated toppings or 'No Toppings'}'
         Example: 'large pizza with thin crust topped with: mushrooms, olives'
-        Example (no toppings): 'small pizza with stuffed crust topped with: Cheese Only'
+        Example (no toppings): 'small pizza with stuffed crust topped with: No Toppings'
         """
         # TODO: Implement get_description
         toppings_list = ", ".join(self.toppings) if self.toppings else "No Toppings"
