@@ -83,7 +83,6 @@ class Pizza:
         # TODO: Implement get_description
         toppings_list = ", ".join(self.toppings) if self.toppings else "No Toppings"
         return f"{self.size} pizza with {self.crust} crust topped with: {toppings_list}"
-        pass
 
 
 class CustomerOrder:
