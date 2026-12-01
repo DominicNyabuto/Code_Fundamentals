@@ -7,12 +7,16 @@ Implement:
 
 from typing import List
 
+
 class InsufficientFundsError(Exception):
     """Raised when withdrawal exceeds available balance."""
+
     pass
+
 
 class InvalidStateTransitionError(Exception):
     """Raised when an order status transition violates workflow rules."""
+
     pass
 
 
@@ -24,12 +28,18 @@ class CashRegister:
         If initial_float is negative, raise ValueError.
         """
         # TODO: Implement __init__
+        if initial_float < 0:
+            raise ValueError("Initial cash cannot be negative")
+        self.__balance = float(initial_float)
+
         pass
 
     @property
     def balance(self) -> float:
         """Getter for current balance. Read-only attribute!"""
         # TODO: Implement balance getter
+        self._balance = balance
+
         pass
 
     def deposit(self, amount: float) -> None:
@@ -51,13 +61,20 @@ class CashRegister:
 
 class TrackedOrder:
     """An order that strictly enforces lifecycle states.
-    
+
     Valid workflow progression:
     'DRAFT' -> 'CONFIRMED' -> 'PREPARING' -> 'OUT_FOR_DELIVERY' -> 'DELIVERED'
     'CANCELLED' can be reached only from 'DRAFT' or 'CONFIRMED'.
     """
 
-    ALLOWED_STATES = ["DRAFT", "CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"]
+    ALLOWED_STATES = [
+        "DRAFT",
+        "CONFIRMED",
+        "PREPARING",
+        "OUT_FOR_DELIVERY",
+        "DELIVERED",
+        "CANCELLED",
+    ]
 
     VALID_TRANSITIONS = {
         "DRAFT": ["CONFIRMED", "CANCELLED"],
@@ -65,7 +82,7 @@ class TrackedOrder:
         "PREPARING": ["OUT_FOR_DELIVERY"],
         "OUT_FOR_DELIVERY": ["DELIVERED"],
         "DELIVERED": [],
-        "CANCELLED": []
+        "CANCELLED": [],
     }
 
     def __init__(self, order_id: int):
@@ -90,4 +107,3 @@ class TrackedOrder:
         """
         # TODO: Implement transition_to
         pass
-
