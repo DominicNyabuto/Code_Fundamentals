@@ -60,6 +60,12 @@ class CashRegister:
         Return the withdrawn amount.
         """
         # TODO: Implement withdraw
+        if amount <= 0:
+            raise ValueError("Withdrawal amount must be positive")
+        if amount > self.__balance:
+            raise InsufficientFundsError("Insufficient funds in register")
+        self.__balance -= amount
+        return amount
         pass
 
 
