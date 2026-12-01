@@ -1,11 +1,15 @@
 """Milestone 02 Reference Solution."""
 
+
 class InsufficientFundsError(Exception):
     """Raised when withdrawal exceeds available balance."""
+
     pass
+
 
 class InvalidStateTransitionError(Exception):
     """Raised when an order status transition violates workflow rules."""
+
     pass
 
 
@@ -38,7 +42,14 @@ class CashRegister:
 class TrackedOrder:
     """An order that strictly enforces lifecycle states."""
 
-    ALLOWED_STATES = ["DRAFT", "CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"]
+    ALLOWED_STATES = [
+        "DRAFT",
+        "CONFIRMED",
+        "PREPARING",
+        "OUT_FOR_DELIVERY",
+        "DELIVERED",
+        "CANCELLED",
+    ]
 
     VALID_TRANSITIONS = {
         "DRAFT": ["CONFIRMED", "CANCELLED"],
@@ -46,7 +57,7 @@ class TrackedOrder:
         "PREPARING": ["OUT_FOR_DELIVERY"],
         "OUT_FOR_DELIVERY": ["DELIVERED"],
         "DELIVERED": [],
-        "CANCELLED": []
+        "CANCELLED": [],
     }
 
     def __init__(self, order_id: int):
@@ -69,4 +80,3 @@ class TrackedOrder:
                 f"Cannot transition from {self.__status} to {new_status}"
             )
         self.__status = new_status
-
