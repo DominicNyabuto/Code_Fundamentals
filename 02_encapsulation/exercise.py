@@ -47,6 +47,10 @@ class CashRegister:
         Raise ValueError("Deposit amount must be positive") if amount <= 0.
         """
         # TODO: Implement deposit
+        if amount <= 0:
+            raise ValueError("Deposit amount must be positive")
+        self.__balance += amount
+
         pass
 
     def withdraw(self, amount: float) -> float:
