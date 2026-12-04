@@ -4,7 +4,8 @@ class BankAccount:
 
     @property
     def balance(self):
-        return self._balance
+        # Returns self._balance if it exists, otherwise defaults to 0
+        return getattr(self, "_balance", 0)
 
     @balance.setter
     def balance(self, amount):
@@ -14,9 +15,27 @@ class BankAccount:
 
     @balance.deleter
     def balance(self):
-        print("Deleting balance...")
+        print("Deleting balance...Resetting to 0")
         del self._balance
 
 
-account = BankAccount(100)
-print(account.balance)  # Output: 100
+#############################################
+# 1. Instantiation: Calls __init__ and sets self._balance to 100
+# account = BankAccount(100)
+
+# # 2. Reading: .balance calls the @property getter -> Output: 100
+# print(
+#     account.balance
+# )  # Calls the @property getter -> Output: 100 bcoz you are setting the initial balance to 100
+
+# # 3. Updating: Assignment (=) calls @balance.setter -> Overwrites 100 with 500
+# account.balance = 500
+
+# # 4. Reading again: .balance calls the @property getter -> Output: 500
+# print(account.balance)
+
+# # 5. Deleting: 'del' calls @balance.deleter -> Prints "Deleting balance..." and removes self._balance
+# del account.balance
+
+# # 6. Reading again: .balance calls the @property getter -> Output: 0
+# print(account.balance)  # Output: 0
