@@ -5,8 +5,6 @@ Implement:
 2. `TrackedOrder`: Encapsulates status transitions so orders follow proper workflow.
 """
 
-from typing import List
-
 
 class InsufficientFundsError(Exception):
     """Raised when withdrawal exceeds available balance."""
