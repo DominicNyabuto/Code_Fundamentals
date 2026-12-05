@@ -28,7 +28,7 @@ class BankAccount:
 # # 2. Reading: .balance calls the @property getter -> Output: 100
 # print(
 #     account.balance
-# )  # Calls the @property getter -> Output: 100 bcoz you are setting the initial balance to 100
+# )  # Calls the @property getter -> Output: 100 bcoz you are getting the initial balance which is currently 100
 
 # # 3. Updating: Assignment (=) calls @balance.setter -> Overwrites 100 with 500
 # account.balance = 500
@@ -41,3 +41,5 @@ class BankAccount:
 
 # # 6. Reading again: .balance calls the @property getter -> Output: 0
 # print(account.balance)  # Output: 0
+
+# Note in the case of print() after del, its important we had the try/except block in the getter to handle the AttributeError and return 0 instead of raising an error. The error would have risen otherwise because the attribute was deleted.The try/except block allows us to handle the case where the attribute has been deleted and return a default value of 0 instead of raising an error.
