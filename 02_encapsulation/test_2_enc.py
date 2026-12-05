@@ -55,7 +55,16 @@ class BankAccount:
             raise ValueError("Amount Inputed Must be positive")
         self.__balance += input_amount
 
+    # @property
+    # def balance(self):
+    #     return (
+    #         self.__balance
+    #     )  # This will return the private attribute __balance. You call it from outside
+
 
 class SubBankAccount(BankAccount):
     def show_age(self):
         print("Age:", self._age)  # Accessible in subclass
+
+    def show_balance(self):
+        print("Balance:", self.__balance)
