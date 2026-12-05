@@ -1,26 +1,26 @@
 class BankAccount:
     def __init__(self, initial_balance):
-        self._balance = initial_balance
+        self.__balance = initial_balance
 
     @property
     def balance(self):
-        # Returns self._balance if it exists, otherwise defaults to 0
-        return getattr(self, "_balance", 0)
+        # Returns self.__balance if it exists, otherwise defaults to 0
+        return getattr(self, "__balance", 0)
 
     @balance.setter
     def balance(self, amount):
         if amount < 0:
             raise ValueError("Balance cannot be negative")
-        self._balance = amount
+        self.__balance = amount
 
     @balance.deleter
     def balance(self):
         print("Deleting balance...Resetting to 0")
-        del self._balance
+        del self.__balance
 
 
 #############################################
-# 1. Instantiation: Calls __init__ and sets self._balance to 100
+# 1. Instantiation: Calls __init__ and sets self.__balance to 100
 # account = BankAccount(100)
 
 # # 2. Reading: .balance calls the @property getter -> Output: 100
