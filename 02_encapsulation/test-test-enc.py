@@ -4,8 +4,10 @@ class BankAccount:
 
     @property
     def balance(self):
-        # Returns self.__balance if it exists, otherwise defaults to 0
-        return getattr(self, "__balance", 0)
+        try:
+            return self.__balance
+        except AttributeError:
+            return 0
 
     @balance.setter
     def balance(self, amount):
