@@ -55,6 +55,11 @@ class BankAccount:
             raise ValueError("Amount Inputed Must be positive")
         self.__balance += input_amount
 
+    def balance(self):
+        print(
+            self.__balance
+        )  # this will print the private attribute __balance. You call it from outside
+
     # @property
     # def balance(self):
     #     return (

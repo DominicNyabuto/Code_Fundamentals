@@ -42,4 +42,4 @@ class BankAccount:
 # # 6. Reading again: .balance calls the @property getter -> Output: 0
 # print(account.balance)  # Output: 0
 
-# Note in the case of print() after del, its important we had the try/except block in the getter to handle the AttributeError and return 0 instead of raising an error. The error would have risen otherwise because the attribute was deleted.The try/except block allows us to handle the case where the attribute has been deleted and return a default value of 0 instead of raising an error.
+# Note in the case of print() aftreturner del, its important we had the try/except block in the getter to handle the AttributeError and return 0 instead of raising an error. The error would have risen otherwise because the attribute was deleted.The try/except block allows us to handle the case where the attribute has been deleted and return a default value of 0 instead of raising an error.
