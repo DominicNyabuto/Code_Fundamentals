@@ -1,6 +1,5 @@
 """Milestone 03 Reference Solution."""
 
-from typing import List
 
 class Crust:
     def __init__(self, name: str, extra_cost: float = 0.0):
@@ -52,6 +51,7 @@ class Pizza(MenuItem):
         return self.base_price + self.crust.extra_cost + toppings_cost
 
     def get_ingredients_summary(self) -> str:
-        topping_names = ", ".join(t.name for t in self.toppings) if self.toppings else "None"
+        topping_names = (
+            ", ".join(t.name for t in self.toppings) if self.toppings else "None"
+        )
         return f"Crust: {self.crust.name}, Sauce: {self.sauce.name}, Toppings: {topping_names}"
-
