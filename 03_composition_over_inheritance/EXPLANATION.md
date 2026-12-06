@@ -1,6 +1,6 @@
 # Milestone 03: Inheritance vs. Composition ("Is-A" vs "Has-A")
 
-## 🎯 The Core Insight from Cloud X Berry
+## The Core Insight from Cloud X Berry
 Around 7 minutes into the video, Cloud X Berry addresses the trap most beginner OOP programmers fall into:
 
 ### The "Class Explosion" Anti-Pattern
@@ -25,7 +25,7 @@ If you have 4 crusts, 3 sauces, and 10 toppings, you would need **120 subclasses
 
 ---
 
-## 💡 The Software Engineering Rule: Favor Composition Over Inheritance
+## The Software Engineering Rule: Favor Composition Over Inheritance
 
 Ask two questions:
 1. **"Is it an X?"** (Inheritance: *Is-A* relationship)

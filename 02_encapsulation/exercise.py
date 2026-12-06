@@ -30,15 +30,23 @@ class CashRegister:
             raise ValueError("Initial cash cannot be negative")
         self.__balance = float(initial_float)
 
-        pass
-
     @property
     def balance(self) -> float:
         """Getter for current balance. Read-only attribute!"""
         # TODO: Implement balance getter
-        self._balance = balance
 
-        pass
+        return self.__balance
+
+    # @balance.setter
+    # def balance(self, new_balance) -> float:
+    #     if new_balance < 0:
+    #         raise ValueError("Balance cant be negative!")
+    #     self.__balance = float(new_balance)
+    #     return self.__balance
+
+    # commented the Setter bcoz the test_milestone_02.py is checking for read-only property and raising AttributeError if we try to set the balance directly.
+
+    # I only added the Setter for demonstration purpose only
 
     def deposit(self, amount: float) -> None:
         """Add positive cash amount to register.
@@ -48,8 +56,6 @@ class CashRegister:
         if amount <= 0:
             raise ValueError("Deposit amount must be positive")
         self.__balance += amount
-
-        pass
 
     def withdraw(self, amount: float) -> float:
         """Withdraw cash from register.
@@ -64,18 +70,16 @@ class CashRegister:
             raise InsufficientFundsError("Insufficient funds in register")
         self.__balance -= amount
         return amount
-        pass
 
 
 class TrackedOrder:
     """An order that strictly enforces lifecycle states.
-
     Valid workflow progression:
     'DRAFT' -> 'CONFIRMED' -> 'PREPARING' -> 'OUT_FOR_DELIVERY' -> 'DELIVERED'
     'CANCELLED' can be reached only from 'DRAFT' or 'CONFIRMED'.
     """
 
-    ALLOWED_STATES = [
+    ALLOWED_STATES = [  # noqa: RUF012
         "DRAFT",
         "CONFIRMED",
         "PREPARING",
@@ -84,7 +88,7 @@ class TrackedOrder:
         "CANCELLED",
     ]
 
-    VALID_TRANSITIONS = {
+    VALID_TRANSITIONS = {  # noqa: RUF012
         "DRAFT": ["CONFIRMED", "CANCELLED"],
         "CONFIRMED": ["PREPARING", "CANCELLED"],
         "PREPARING": ["OUT_FOR_DELIVERY"],
@@ -105,7 +109,7 @@ class TrackedOrder:
     def status(self) -> str:
         """Read-only property returning current status."""
         # TODO: Implement status getter
-        pass
+        return self.__status
 
     def transition_to(self, new_status: str) -> None:
         """Change the order's status.
@@ -114,4 +118,35 @@ class TrackedOrder:
         raise InvalidStateTransitionError(f"Cannot transition from {current} to {new_status}").
         """
         # TODO: Implement transition_to
-        pass
+
+        new_status = new_status.upper()
+        allowed_next = self.VALID_TRANSITIONS.get(self.__status, [])
+
+        if new_status not in allowed_next:
+            raise InvalidStateTransitionError(
+                f"Cannot transition from {self.__status} to {new_status}"
+            )
+        self.__status = new_status
+
+
+########
+# 1. Parent Class
+# reg = CashRegister(288)
+# reg.balance                # Output: 288.0 , using the Getter
+
+# reg.balance = 898      # Uses the Setter to change balance to 898
+# reg.balance          #Output: 898.0,Uses Getter for new balance
+
+# reg.deposit(200)
+# reg.balance                # Output: 488.0  # noqa: B018
+
+# reg.withdraw(400)
+# reg.balance                # Output: 88.0  # noqa: B018
+
+
+# # 2. Child Class
+# ord1Track = TrackedOrder(1)
+# ord1Track.status                  # Output: 'DRAFT'  # noqa: B018
+
+# ord1Track.transition_to("CONFIRMED")
+# ord1Track.status                  # Output: 'CONFIRMED'  # noqa: B018
