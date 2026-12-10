@@ -46,7 +46,7 @@ class Pizza:
         size = size.lower()
         if size not in self.SIZE_PRICES:
             raise ValueError(
-                f"Invalid pizza size. Must be 'small', 'medium', or 'large'"
+                "Invalid pizza size. Must be 'small', 'medium', or 'large'"
             )
 
         self.size = size
