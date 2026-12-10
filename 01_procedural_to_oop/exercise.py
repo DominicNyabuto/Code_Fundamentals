@@ -71,7 +71,7 @@ class Pizza:
         toppings_price = len(self.toppings) * self.TOPPING_PRICE
         return base_size_price + toppings_price
 
-        pass
+
 
     def get_description(self) -> str:
         """Return formatted description string.
