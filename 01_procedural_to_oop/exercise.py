@@ -94,7 +94,7 @@ class CustomerOrder:
         self.customer_name = customer_name
         self.pizzas: list[Pizza] = []
 
-        pass
+
 
     def add_pizza(self, pizza: Pizza) -> None:
         """Add a Pizza instance to this order.
@@ -105,10 +105,9 @@ class CustomerOrder:
             raise TypeError("Item must be a Pizza")
 
         self.pizzas.append(pizza)
-        pass
+
 
     def calculate_total(self) -> float:
         """Sum up the prices of all pizzas in the order."""
         # TODO: Implement calculate_total
         return sum(pizza.calculate_price() for pizza in self.pizzas)
-        pass
