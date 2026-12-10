@@ -9,13 +9,11 @@ Implement:
 class InsufficientFundsError(Exception):
     """Raised when withdrawal exceeds available balance."""
 
-    pass
 
 
 class InvalidStateTransitionError(Exception):
     """Raised when an order status transition violates workflow rules."""
 
-    pass
 
 
 class CashRegister:
