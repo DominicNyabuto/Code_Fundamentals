@@ -51,7 +51,7 @@ class Pizza:
 
         self.size = size
         self.crust = crust.lower()
-        self.toppings: List[str] = []
+        self.toppings: list[str] = []
 
 
 
