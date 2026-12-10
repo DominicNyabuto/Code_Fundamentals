@@ -6,7 +6,7 @@ Instructions:
 3. Validate by running `python3 test_milestone.py`.
 """
 
-from typing import List
+
 # Imports List from Python’s typing module. It is used to write type hints such as
 # List[str], meaning “a list containing strings.” Type hints document intent and
 # can help tools such as IDEs and type checkers; Python itself does not automatically
@@ -53,7 +53,7 @@ class Pizza:
         self.crust = crust.lower()
         self.toppings: List[str] = []
 
-        pass
+
 
     def add_topping(
         self, topping: str
@@ -62,7 +62,7 @@ class Pizza:
         # TODO: Implement add_topping
         self.toppings.append(topping.lower())
 
-        pass
+
 
     def calculate_price(self) -> float:
         """Calculate total price: base size price + (number of toppings * TOPPING_PRICE)."""
