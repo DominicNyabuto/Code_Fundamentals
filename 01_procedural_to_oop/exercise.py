@@ -92,7 +92,7 @@ class CustomerOrder:
         """Initialize with customer name and an empty list of pizzas."""
         # TODO: Implement __init__
         self.customer_name = customer_name
-        self.pizzas: List[Pizza] = []
+        self.pizzas: list[Pizza] = []
 
         pass
 
