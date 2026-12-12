@@ -20,15 +20,14 @@ class PizzaItem:
 
     def get_total_price(self) -> float:
         """Returns base_price + (toppings_count * 1.50)."""
-        # TODO: Implement get_total_price
-        pass
+        return self.base_price + (self.toppings_count * 1.50)
 
     def get_receipt_line(self) -> str:
         """Returns: '{size} {name} (w/ {toppings_count} toppings): ${price:.2f}'
         e.g. 'Large Margherita (w/ 2 toppings): $15.00'
         """
-        # TODO: Implement get_receipt_line
-        pass
+        price = self.get_total_price()
+        return f"{self.size} {self.name} (w/ {self.toppings_count} toppings): ${price:.2f}"
 
 
 class BeverageItem:
@@ -39,15 +38,14 @@ class BeverageItem:
 
     def get_total_price(self) -> float:
         """Returns unit_price * quantity."""
-        # TODO: Implement get_total_price
-        pass
+        return self.unit_price * self.quantity
 
     def get_receipt_line(self) -> str:
         """Returns: '{quantity}x {name}: ${total:.2f}'
         e.g. '2x Cold Brew: $6.00'
         """
-        # TODO: Implement get_receipt_line
-        pass
+        total = self.get_total_price()
+        return f"{self.quantity}x {self.name}: ${total:.2f}"
 
 
 class SideItem:
@@ -58,15 +56,13 @@ class SideItem:
 
     def get_total_price(self) -> float:
         """Returns self.price."""
-        # TODO: Implement get_total_price
-        pass
+        return self.price
 
     def get_receipt_line(self) -> str:
         """Returns: '{name} with {dip_sauce}: ${price:.2f}'
         e.g. 'Garlic Knots with Garlic Mayo: $5.00'
         """
-        # TODO: Implement get_receipt_line
-        pass
+        return f"{self.name} with {self.dip_sauce}: ${self.price:.2f}"
 
 
 class DeliveryFeeItem:
@@ -79,13 +75,12 @@ class DeliveryFeeItem:
 
     def get_total_price(self) -> float:
         """Returns distance_miles * rate_per_mile."""
-        # TODO: Implement get_total_price
-        pass
+        return self.distance_miles * self.rate_per_mile
 
     def get_receipt_line(self) -> str:
         """Returns: 'Delivery Fee ({distance_miles:.1f} miles): ${price:.2f}'"""
-        # TODO: Implement get_receipt_line
-        pass
+        price = self.get_total_price()
+        return f"Delivery Fee ({self.distance_miles:.1f} miles): ${price:.2f}"
 
 
 class Cart:
@@ -99,13 +94,15 @@ class Cart:
         """Add any item that has get_total_price and get_receipt_line methods.
         If it doesn't have both callable attributes, raise TypeError("Item must be billable").
         """
-        # TODO: Check duck typing compliance, then append to self.items
-        pass
+        if not callable(getattr(item, "get_total_price", None)):
+            raise TypeError("Item must be billable")
+        if not callable(getattr(item, "get_receipt_line", None)):
+            raise TypeError("Item must be billable")
+        self.items.append(item)
 
     def calculate_total(self) -> float:
         """Polymorphic sum of all items in cart."""
-        # TODO: Implement calculate_total
-        pass
+        return sum(item.get_total_price() for item in self.items)
 
     def generate_receipt(self) -> str:
         """Generate formatted multi-line receipt:
@@ -113,6 +110,8 @@ class Cart:
         Followed by '---'
         Followed by 'TOTAL: ${total:.2f}'
         """
-        # TODO: Implement generate_receipt
-        pass
+        lines = [item.get_receipt_line() for item in self.items]
+        lines.append("---")
+        lines.append(f"TOTAL: ${self.calculate_total():.2f}")
+        return "\n".join(lines)
 

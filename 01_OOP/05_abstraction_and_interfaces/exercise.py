@@ -44,8 +44,14 @@ class StripeProcessor(PaymentProcessor):
         Otherwise, return success: True, transaction_id: f"stripe_tx_{int(amount * 100)}",
         provider: "Stripe", amount: amount.
         """
-        # TODO: Implement process_payment
-        pass
+        if amount <= 0:
+            return {"success": False, "transaction_id": "", "provider": "Stripe", "amount": amount}
+        return {
+            "success": True,
+            "transaction_id": f"stripe_tx_{int(amount * 100)}",
+            "provider": "Stripe",
+            "amount": amount,
+        }
 
 
 class PayPalProcessor(PaymentProcessor):
@@ -58,8 +64,14 @@ class PayPalProcessor(PaymentProcessor):
         Otherwise, return success: True, transaction_id: f"pp_tx_{self.account_email[:3]}",
         provider: "PayPal", amount: amount.
         """
-        # TODO: Implement process_payment
-        pass
+        if amount <= 0:
+            return {"success": False, "transaction_id": "", "provider": "PayPal", "amount": amount}
+        return {
+            "success": True,
+            "transaction_id": f"pp_tx_{self.account_email[:3]}",
+            "provider": "PayPal",
+            "amount": amount,
+        }
 
 
 class CashProcessor(PaymentProcessor):
@@ -73,8 +85,19 @@ class CashProcessor(PaymentProcessor):
         If no: success: False, transaction_id: "insufficient_cash",
         provider: "Cash", amount: amount.
         """
-        # TODO: Implement process_payment
-        pass
+        if self.cash_tendered >= amount and amount > 0:
+            return {
+                "success": True,
+                "transaction_id": "cash_on_delivery",
+                "provider": "Cash",
+                "amount": amount,
+            }
+        return {
+            "success": False,
+            "transaction_id": "insufficient_cash",
+            "provider": "Cash",
+            "amount": amount,
+        }
 
 
 class SMSNotifier(NotificationService):
@@ -84,8 +107,8 @@ class SMSNotifier(NotificationService):
 
     def notify(self, recipient: str, message: str) -> bool:
         """Store (recipient, message) in self.sent_messages and return True."""
-        # TODO: Implement notify
-        pass
+        self.sent_messages.append({"to": recipient, "message": message})
+        return True
 
 
 class CheckoutService:
@@ -101,6 +124,12 @@ class CheckoutService:
         2. If payment succeeds, send confirmation SMS via self.notifier and return True.
         3. If payment fails, return False.
         """
-        # TODO: Implement checkout
-        pass
+        result = self.payment_processor.process_payment(amount)
+        if result.get("success"):
+            self.notifier.notify(
+                customer_phone,
+                f"Your order of ${amount:.2f} has been paid via {result.get('provider')}!",
+            )
+            return True
+        return False
 

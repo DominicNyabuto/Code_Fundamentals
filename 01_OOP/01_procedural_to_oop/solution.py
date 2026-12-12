@@ -29,7 +29,7 @@ class Pizza:
         return base_price + toppings_cost
 
     def get_description(self) -> str:
-        toppings_str = ", ".join(self.toppings) if self.toppings else "Cheese Only"
+        toppings_str = ", ".join(self.toppings) if self.toppings else "No Toppings"
         return f"{self.size} pizza with {self.crust} crust topped with: {toppings_str}"
 
 

@@ -15,18 +15,17 @@ class Pizza:
 
     def __repr__(self) -> str:
         """Return: Pizza(name='{self.name}', size='{self.size}', price={self.price})"""
-        # TODO: Implement __repr__
-        pass
+        return f"Pizza(name='{self.name}', size='{self.size}', price={self.price})"
 
     def __str__(self) -> str:
         """Return user-friendly: '{self.size.title()} {self.name} (${self.price:.2f})'"""
-        # TODO: Implement __str__
-        pass
+        return f"{self.size.title()} {self.name} (${self.price:.2f})"
 
     def __eq__(self, other: Any) -> bool:
         """Return True if other is a Pizza and has matching name, size, and price."""
-        # TODO: Implement __eq__
-        pass
+        if not isinstance(other, Pizza):
+            return False
+        return self.name == other.name and self.size == other.size and self.price == other.price
 
 
 class PizzeriaOrder:
@@ -39,18 +38,15 @@ class PizzeriaOrder:
 
     def __len__(self) -> int:
         """Returns the number of pizzas in this order."""
-        # TODO: Implement __len__
-        pass
+        return len(self.items)
 
     def __getitem__(self, index: int) -> Pizza:
         """Allows indexing into items, e.g. order[0]."""
-        # TODO: Implement __getitem__
-        pass
+        return self.items[index]
 
     def __iter__(self):
         """Allows iterating through pizzas, e.g. for pizza in order:"""
-        # TODO: Implement __iter__
-        pass
+        return iter(self.items)
 
     def __add__(self, other: "PizzeriaOrder") -> "PizzeriaOrder":
         """Merge this order and another order.
@@ -58,8 +54,12 @@ class PizzeriaOrder:
         Items is the combined list of both orders' items.
         If other is not a PizzeriaOrder, raise TypeError.
         """
-        # TODO: Implement __add__
-        pass
+        if not isinstance(other, PizzeriaOrder):
+            raise TypeError("Can only add another PizzeriaOrder")
+        return PizzeriaOrder(
+            f"{self.customer_name} & {other.customer_name}",
+            self.items + other.items,
+        )
 
     def __repr__(self) -> str:
         return f"PizzeriaOrder(customer='{self.customer_name}', items_count={len(self)})"

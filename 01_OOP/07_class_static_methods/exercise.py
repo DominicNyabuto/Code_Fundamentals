@@ -25,8 +25,7 @@ class Pizza:
     @staticmethod
     def validate_size(size: str) -> bool:
         """Return True if size is 'small', 'medium', or 'large' (case-insensitive)."""
-        # TODO: Implement validate_size
-        pass
+        return isinstance(size, str) and size.lower() in ("small", "medium", "large")
 
     @classmethod
     def margherita(cls, size: str = "medium") -> "Pizza":
@@ -35,8 +34,15 @@ class Pizza:
         Price: base price for that size + 2.0
         Validate size first; raise ValueError("Invalid size") if invalid.
         """
-        # TODO: Implement margherita factory
-        pass
+        if not cls.validate_size(size):
+            raise ValueError("Invalid size")
+        size = size.lower()
+        return cls(
+            "Margherita",
+            size,
+            cls.BASE_PRICES[size] + 2.0,
+            ["tomato sauce", "fresh mozzarella", "basil"],
+        )
 
     @classmethod
     def pepperoni_feast(cls, size: str = "large") -> "Pizza":
@@ -45,8 +51,15 @@ class Pizza:
         Price: base price for that size + 4.5
         Validate size first; raise ValueError("Invalid size") if invalid.
         """
-        # TODO: Implement pepperoni_feast factory
-        pass
+        if not cls.validate_size(size):
+            raise ValueError("Invalid size")
+        size = size.lower()
+        return cls(
+            "Pepperoni Feast",
+            size,
+            cls.BASE_PRICES[size] + 4.5,
+            ["tomato sauce", "mozzarella", "double pepperoni"],
+        )
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Pizza":
@@ -54,8 +67,15 @@ class Pizza:
         Expected keys: 'name', 'size', 'price', 'toppings'
         Raise KeyError if any of these required keys are missing.
         """
-        # TODO: Implement from_dict factory
-        pass
+        for key in ("name", "size", "price", "toppings"):
+            if key not in data:
+                raise KeyError(f"Missing required key: {key}")
+        return cls(
+            name=data["name"],
+            size=data["size"],
+            price=float(data["price"]),
+            toppings=list(data["toppings"]),
+        )
 
 
 class OrderValidator:
@@ -66,6 +86,7 @@ class OrderValidator:
         """Validate 10-digit phone number, ignoring dashes, spaces, and parentheses.
         e.g. '555-123-4567' -> True, '(555) 1234567' -> True, '123' -> False
         """
-        # TODO: Implement is_valid_phone
-        pass
+        if not isinstance(phone, str):
+            return False
+        return len(re.sub(r"\D", "", phone)) == 10
 

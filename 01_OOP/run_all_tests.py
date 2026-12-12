@@ -14,7 +14,10 @@ def main():
     root = Path(__file__).resolve().parent
     verify_mode = "--verify" in sys.argv
 
-    test_files = sorted(root.glob("*/test_milestone.py"))
+    test_files = sorted(
+        set(root.glob("*/test_milestone*.py"))
+        - {root / "02_encapsulation" / "00-tests.py"}
+    )
     capstone_test = root / "09_capstone_project" / "test_capstone.py"
     if capstone_test.exists():
         test_files.append(capstone_test)

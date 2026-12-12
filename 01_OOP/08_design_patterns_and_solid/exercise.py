@@ -39,13 +39,15 @@ class PercentageDiscount(DiscountStrategy):
         """percent should be between 0 and 100.
         If not, raise ValueError("Percentage must be between 0 and 100").
         """
-        # TODO: Implement __init__
-        pass
+        if not isinstance(percent, (int, float)) or not 0 <= percent <= 100:
+            raise ValueError("Percentage must be between 0 and 100")
+        self.percent = float(percent)
 
     def calculate_discount(self, subtotal: float) -> float:
         """Return (subtotal * percent) / 100."""
-        # TODO: Implement calculate_discount
-        pass
+        if subtotal < 0:
+            return 0.0
+        return (subtotal * self.percent) / 100.0
 
 
 class FlatDiscount(DiscountStrategy):
@@ -56,8 +58,7 @@ class FlatDiscount(DiscountStrategy):
 
     def calculate_discount(self, subtotal: float) -> float:
         """Return min(self.amount, subtotal)."""
-        # TODO: Implement calculate_discount
-        pass
+        return min(self.amount, max(0.0, subtotal))
 
 
 # =====================================================================
@@ -79,8 +80,12 @@ class KitchenDisplay(OrderObserver):
         """If new_status is 'PREPARING', add order_id to self.active_tickets.
         If new_status is 'READY' or 'DELIVERED', remove order_id from active_tickets (if present).
         """
-        # TODO: Implement update
-        pass
+        if new_status == "PREPARING":
+            if order_id not in self.active_tickets:
+                self.active_tickets.append(order_id)
+        elif new_status in ("READY", "DELIVERED"):
+            if order_id in self.active_tickets:
+                self.active_tickets.remove(order_id)
 
 
 class CustomerAlertObserver(OrderObserver):
@@ -92,8 +97,9 @@ class CustomerAlertObserver(OrderObserver):
         """Append f"Hello {self.customer_name}, Order #{order_id} is now {new_status}!"
         to self.notifications.
         """
-        # TODO: Implement update
-        pass
+        self.notifications.append(
+            f"Hello {self.customer_name}, Order #{order_id} is now {new_status}!"
+        )
 
 
 class OrderSubject:
@@ -120,11 +126,11 @@ class OrderSubject:
 
     def set_status(self, new_status: str) -> None:
         """Update self.status to new_status and notify all attached observers."""
-        # TODO: Implement set_status
-        pass
+        self.status = new_status
+        self.notify_observers()
 
     def get_final_total(self) -> float:
         """Calculate final total: subtotal - discount_strategy.calculate_discount(subtotal)."""
-        # TODO: Implement get_final_total
-        pass
+        discount = self.discount_strategy.calculate_discount(self.subtotal)
+        return max(0.0, self.subtotal - discount)
 
