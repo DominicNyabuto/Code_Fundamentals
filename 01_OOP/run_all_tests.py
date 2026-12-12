@@ -6,9 +6,10 @@ Usage:
     python3 run_all_tests.py --verify   # Tests reference solutions to confirm 100% test validity
 """
 
-import sys
 import subprocess
+import sys
 from pathlib import Path
+
 
 def main():
     root = Path(__file__).resolve().parent
@@ -47,7 +48,7 @@ def main():
             cmd = [
                 sys.executable,
                 "-c",
-                f"import sys; sys.path.insert(0, '{milestone_dir}'); "
+                f"import sys; sys.path.insert(0, '{milestone_dir}'); "  # noqa: ISC004
                 f"import solution, {test_file.stem} as tm; "
                 f"[setattr(tm, name, getattr(solution, name)) for name in dir(solution) if not name.startswith('_')]; "
                 f"import unittest; unittest.main(module=tm, exit=True)"
@@ -74,7 +75,7 @@ def main():
         print("🎉 CONGRATULATIONS! ALL MILESTONES ARE COMPLETE & PASSING!")
         return 0
     else:
-        print(f"Keep going! Pick the first failed milestone above, open its exercise.py, and build it.")
+        print("Keep going! Pick the first failed milestone above, open its exercise.py, and build it.")
         return 1
 
 if __name__ == "__main__":
