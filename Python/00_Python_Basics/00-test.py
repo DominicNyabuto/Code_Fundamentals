@@ -1,4 +1,3 @@
-
 def count(data, target):
 	n = 0
 	for i in data:
